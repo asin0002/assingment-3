@@ -3,33 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NASA APOD Prototype</title>
+    <title>NASA APOD - Capstone Project</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="bg-[#0b1120] text-white min-h-screen font-sans">
     <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
-      <div
-        class="flex items-center gap-2 cursor-pointer"
-        onclick="showSearch()"
-      >
+      <div id="nav-logo" class="flex items-center gap-2 cursor-pointer">
         <span class="text-2xl">🚀</span>
         <span class="font-bold tracking-widest uppercase">NASA APOD</span>
       </div>
       <div class="flex gap-6 items-center">
-        <button
-          onclick="showSearch()"
-          class="text-gray-400 hover:text-white transition"
-        >
+        <button id="nav-home" class="text-gray-400 hover:text-white transition">
           Home
         </button>
-        <a href="#" class="text-gray-400 hover:text-white transition"
-          >Favorites</a
-        >
+        <button id="nav-favs" class="text-gray-400 hover:text-white transition">
+          Favorites
+        </button>
       </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 pt-16">
+    <main id="app-container" class="max-w-4xl mx-auto px-4 pt-16">
       <section
         id="search-section"
         class="flex flex-col items-center text-center"
@@ -43,8 +37,7 @@
           Discover the <span class="text-blue-600">Cosmos</span>
         </h1>
         <p class="text-gray-400 max-w-md mb-10">
-          Explore NASA's Astronomy Picture of the Day. Journey through space and
-          time with every click.
+          Explore NASA's Astronomy Picture of the Day.
         </p>
 
         <div
@@ -56,10 +49,11 @@
           >
           <input
             type="date"
+            id="date-input"
             class="w-full bg-gray-800 border border-gray-700 rounded-xl p-4 mb-6 text-white outline-none focus:border-blue-500"
           />
           <button
-            onclick="startWorkflow()"
+            id="fetch-btn"
             class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-bold transition-all shadow-lg"
           >
             Explore Gallery →
@@ -72,55 +66,53 @@
         class="hidden flex flex-col items-center py-20 text-center"
       >
         <div class="text-6xl mb-8 animate-bounce">🔭</div>
-        <h2 class="text-3xl font-bold mb-4">Fetching data from NASA...</h2>
-        <div class="w-64 bg-gray-800 h-2 rounded-full overflow-hidden mt-6">
-          <div class="bg-blue-600 h-full w-1/2"></div>
-        </div>
+        <h2 class="text-3xl font-bold mb-4">Connecting to NASA...</h2>
       </section>
 
-      <section id="results-section" class="hidden">
-        <div
-          class="bg-blue-900/20 border border-blue-500/20 p-4 rounded-xl mb-8 text-blue-400 font-bold text-sm"
-        >
-          ✓ Success: Image loaded successfully!
-        </div>
+      <section id="results-section" class="hidden fade-in">
         <div
           class="bg-[#111827] rounded-3xl overflow-hidden border border-gray-800 shadow-2xl"
         >
-          <img
-            src="images/pexels-daniel-cid-634838605-17809424.jpg"
-            alt="space"
-            class="w-full h-auto"
-          />
+          <img id="apod-image" src="" alt="" class="w-full h-auto" />
           <div class="p-8">
-            <h2 class="text-3xl font-bold mb-2">The Pillars of Creation</h2>
-            <p class="text-blue-500 font-bold text-sm mb-4">OCTOBER 19, 2022</p>
-            <p class="text-gray-400 leading-relaxed mb-8">
-              This is a prototype view. In the final version, this section would
-              display real data from NASA's servers including high-resolution
-              imagery and scientific explanations.
-            </p>
-            <button class="w-full bg-blue-600 py-4 rounded-xl font-bold">
+            <h2 id="apod-title" class="text-3xl font-bold mb-2"></h2>
+            <p
+              id="apod-date"
+              class="text-blue-500 font-bold text-sm mb-4 uppercase"
+            ></p>
+            <p
+              id="apod-explanation"
+              class="text-gray-400 leading-relaxed mb-8"
+            ></p>
+            <button
+              id="fav-btn"
+              class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-700 transition"
+            >
               Add to Favorites
             </button>
           </div>
         </div>
       </section>
+
+      <!-- Favorites Section -->
+
+      <section
+        id="favorites-section"
+        class="mt-16 border-t border-gray-800 pt-10 pb-20"
+      >
+        <div class="flex items-center gap-3 mb-8">
+          <span class="text-2xl">⭐</span>
+          <h2 class="text-3xl font-bold">Your Cosmic Collection</h2>
+        </div>
+
+        <div id="fav-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <p id="empty-msg" class="text-gray-500 italic">
+            No favorites saved yet. Start exploring!
+          </p>
+        </div>
+      </section>
     </main>
 
-    <script>
-      function startWorkflow() {
-        // Hide Search
-        document.getElementById("search-section").classList.add("hidden");
-        // Show Loading
-        document.getElementById("loading-section").classList.remove("hidden");
-
-        // Wait 2 seconds then show Results
-        setTimeout(() => {
-          document.getElementById("loading-section").classList.add("hidden");
-          document.getElementById("results-section").classList.remove("hidden");
-        }, 2000);
-      }
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
